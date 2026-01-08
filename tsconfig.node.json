@@ -1,0 +1,108 @@
+// tsconfig.node.json
+{
+  "compilerOptions": {
+    /* ===========================
+     * 基礎建置資訊
+     * =========================== */
+
+    // 增量編譯資訊存放位置
+    // Node.js 環境專用（vite.config.ts 等）
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+    /* ===========================
+     * 目標輸出環境
+     * =========================== */
+
+    // Node.js 環境使用 ES2023
+    // 比瀏覽器環境更新，因為 Node 版本可控
+    "target": "ES2023",
+
+    // Node.js 環境的內建 API 型別
+    // 不需要 DOM，只需要 Node.js 標準庫
+    "lib": ["ES2023"],
+
+    // 使用原生 ES Module
+    "module": "ESNext",
+
+    // Node.js 環境的型別定義
+    // 提供 process、__dirname、Buffer 等 API
+    "types": ["node"],
+
+    // 跳過 node_modules 的型別檢查
+    "skipLibCheck": true,
+
+    /* ===========================
+     * Bundler 模式（Node.js 設定檔）
+     * =========================== */
+
+    // 模組解析策略：bundler
+    // 適用於 Vite / Rollup 等工具的設定檔
+    "moduleResolution": "bundler",
+
+    // 允許 import 時寫完整副檔名
+    "allowImportingTsExtensions": true,
+
+    // 🆕 允許 import JSON 檔案
+    "resolveJsonModule": true,
+
+    // 強制使用明確的 import/export 語法
+    "verbatimModuleSyntax": true,
+
+    // 每個檔案都視為獨立模組
+    "moduleDetection": "force",
+
+    // 🆕 每個檔案都必須是可獨立轉譯的模組
+    "isolatedModules": true,
+
+    // 不輸出編譯檔案
+    // 設定檔由 Vite / Node.js 直接執行
+    "noEmit": true,
+
+    /* ===========================
+     * 型別與程式碼品質
+     * =========================== */
+
+    // 開啟所有嚴格型別檢查
+    "strict": true,
+
+    // 未使用的變數直接報錯
+    "noUnusedLocals": true,
+
+    // 未使用的參數直接報錯
+    "noUnusedParameters": true,
+
+    // 限制只能使用可抹除的語法
+    "erasableSyntaxOnly": true,
+
+    // switch case 沒有 break 直接報錯
+    "noFallthroughCasesInSwitch": true,
+
+    // 禁止 import 沒有副作用檢查的模組
+    "noUncheckedSideEffectImports": true,
+
+    //  強制檔案名稱大小寫一致
+    "forceConsistentCasingInFileNames": true,
+
+    //  允許使用預設匯入語法
+    "allowSyntheticDefaultImports": true,
+
+    //  自動處理 CommonJS / ESM 互通
+    "esModuleInterop": true
+  },
+
+  /* ===========================
+   * 檢查範圍
+   * =========================== */
+
+  // 包含 Node.js 環境相關的設定檔
+  // 通常是 vite.config.ts、vitest.config.ts 等
+  "include": [
+    "vite.config.ts",
+    "vitest.config.ts",
+    "cypress.config.ts",
+    "scripts/**/*.ts"
+  ],
+
+  // 排除不需要檢查的資料夾
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+npx commitlint --edit $1
+
+# 檢查提交訊息是否符合規範
+if [ $? -ne 0 ]; then
+  echo "❌ 提交訊息格式錯誤，請依照 Conventional Commit 格式撰寫。"
+  echo "➡️  範例：feat(component): 新增按鈕元件"
+  echo "   支援類型：feat / fix / chore / refactor / style / test / docs / revert"
+  exit 1
+fi
+
+exit 0

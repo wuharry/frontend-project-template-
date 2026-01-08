@@ -1,0 +1,144 @@
+{
+  "compilerOptions": {
+    /* ===========================
+     * 基礎建置資訊
+     * =========================== */
+
+    // 增量編譯資訊存放位置
+    // 加快重複編譯速度
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+
+    /* ===========================
+     * 目標輸出環境
+     * =========================== */
+
+    // 編譯目標語法版本
+    // ES2022 對應現代瀏覽器，搭配 Vite 不需要再降轉
+    "target": "ES2022",
+
+    // class field 採用 ECMAScript 標準行為
+    // 避免 TS 與實際 JS 行為不一致（特別是繼承時）
+    "useDefineForClassFields": true,
+
+    // 編譯時可用的內建 API 型別
+    // DOM / DOM.Iterable 對 React + 瀏覽器環境是必要的
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    // 使用原生 ES Module，不轉成 CommonJS
+    // 讓 bundler（Vite / Rollup）處理模組
+    "module": "ESNext",
+
+    // Vite 環境的型別定義
+    // 提供 import.meta.env 等 API 的型別支援
+    "types": ["vite/client"],
+
+    // 跳過 node_modules 的型別檢查
+    // 提升編譯速度，實務上幾乎必開
+    "skipLibCheck": true,
+
+    /* ===========================
+     * Bundler 模式（Vite 關鍵設定）
+     * =========================== */
+
+    // 告訴 TypeScript：模組解析交給 bundler（而不是 Node.js）
+    // 可正確支援：
+    // - package.json exports
+    // - ESM-only 套件
+    // - Vite / Rollup 的解析行為
+    "moduleResolution": "bundler",
+
+    // 允許 import 時寫完整副檔名（例如 .ts / .tsx）
+    // 符合原生 ESM 規範（瀏覽器 / Node ESM）
+    "allowImportingTsExtensions": true,
+
+    //  允許 import JSON 檔案
+    // 常用於設定檔或 mock data
+    "resolveJsonModule": true,
+
+    // 強制使用明確的 import/export 語法
+    // 避免 import type 與 import value 混用導致的 bundler 問題
+    "verbatimModuleSyntax": true,
+
+    // 每個檔案都視為獨立模組
+    // 即使沒有 import/export 也強制加入 export {}
+    "moduleDetection": "force",
+
+    // 每個檔案都必須是「可獨立轉譯的模組」
+    // 這是 Vite、ESBuild、SWC 的基本前提
+    "isolatedModules": true,
+
+    // 不輸出任何編譯檔案
+    // TS 僅作為 type checker，實際 build 交給 Vite
+    "noEmit": true,
+
+    // 使用 React 17+ 的新 JSX runtime
+    // 不需要再 import React from 'react'
+    "jsx": "react-jsx",
+
+    /* ===========================
+     * 型別與程式碼品質（Lint 向）
+     * =========================== */
+
+    // 開啟所有嚴格型別檢查（強烈建議）
+    // 包含：strictNullChecks、noImplicitAny 等 10+ 項規則
+    "strict": true,
+
+    // 未使用的變數直接報錯
+    // 與 ESLint no-unused-vars 形成雙保險
+    "noUnusedLocals": true,
+
+    // 未使用的參數直接報錯
+    // 可搭配 ESLint argsIgnorePattern: '^_' 使用
+    "noUnusedParameters": true,
+
+    // 限制只能使用「可以被抹除」的語法
+    // 防止 const enum / namespace 等在 isolatedModules 下會出錯的語法
+    "erasableSyntaxOnly": true,
+
+    // switch case 沒有 break 直接報錯
+    // 防止隱性 bug
+    "noFallthroughCasesInSwitch": true,
+
+    // 禁止 import 沒有副作用檢查的模組
+    // 避免不小心 import 會改變全域狀態的程式碼
+    "noUncheckedSideEffectImports": true,
+
+    // 強制檔案名稱大小寫一致
+    // ⚠️ 超級重要！避免 Mac/Windows 開發但 Linux 部署時爆炸
+    "forceConsistentCasingInFileNames": true,
+
+    // 允許使用 import x from 'x' 而不是 import * as x
+    // 讓 CommonJS 模組也能用預設匯入語法
+    "allowSyntheticDefaultImports": true,
+
+    // 自動處理 CommonJS / ESM 互通
+    // bundler 模式下不太需要，但加了更保險
+    "esModuleInterop": true,
+
+    /* ===========================
+     * Path Alias（搭配 Vite / ESLint）
+     * =========================== */
+
+    // 設定專案根目錄
+    // 讓 paths 可以正確解析
+    "baseUrl": ".",
+
+    // 路徑別名
+    // 讓你可以使用 @/components/Button 取代 ../../../components/Button
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+
+  /* ===========================
+   * 檢查範圍
+   * =========================== */
+
+  // TypeScript 檢查範圍
+  // 只檢查 src 目錄下的程式碼
+  "include": ["src"],
+
+  // 排除不需要檢查的資料夾
+  // 避免檢查 node_modules、編譯輸出等
+  "exclude": ["node_modules", "dist", "build"]
+}

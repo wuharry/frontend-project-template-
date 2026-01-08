@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# 記錄推送信息到日誌文件
+log_file=".git/push-log.txt"
+timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+branch_name=$(git rev-parse --abbrev-ref HEAD)
+commit_hash=$(git rev-parse HEAD)
+user_name=$(git config user.name)
+user_email=$(git config user.email)
+
+# 記錄正常推送（通過 hook 驗證）
+echo "[$timestamp] VERIFIED PUSH - Branch: $branch_name, Commit: $commit_hash, User: $user_name <$user_email>" >> "$log_file"
+
+if [[ "$branch_name" == "main" || "$branch_name" == "develop" ]]; then
+  echo "✅ 主要分支推送檢查通過：$branch_name"
+  exit 0
+fi
+# 允許格式範例： feature/login, feature/FX-123_new-login, bugfix/緊急修復
+if ! echo "$branch_name" | grep -Eq '^(feature|bugfix|hotfix|refactor|chore|docs|style|perf|test|revert)/.+$'; then
+  echo "❌ 分支名稱格式不符！"
+  echo "➡️  請使用以下「前綴」開頭即可 (後面名稱自訂)："
+  echo "   feature/..."
+  echo "   bugfix/..."
+  echo "   hotfix/..."
+  echo "   refactor/..."
+  echo "   chore/..."
+  echo "   docs/..."
+  echo "   style/..."
+  echo "   perf/..."
+  echo "   test/..."
+  echo "   revert/..."
+  exit 1
+fi
+
+echo "✅ 分支名稱檢查通過：$branch_name"
